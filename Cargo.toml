@@ -1,0 +1,36 @@
+[package]
+name = "orbita-terminal"
+version = "0.1.3"
+edition = "2024"
+rust-version = "1.95"
+description = "Lançador local de comandos para o Windows Terminal"
+
+[features]
+desktop-qa = []
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+unicode-normalization = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow"] }
+global-hotkey = "0.11"
+raw-window-handle = "0.6"
+tray-icon = { version = "0.28", default-features = false }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Security", "Win32_System_Environment", "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+egui_kittest = { version = "0.38", default-features = false }
+
+[target.'cfg(windows)'.build-dependencies]
+ico = "0.6"
+winresource = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = "symbols"
+codegen-units = 1

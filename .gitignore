@@ -1,0 +1,7 @@
+/target/
+/dist/
+/.codex/
+/.claude/
+comandos.json
+.env
+.env.*
